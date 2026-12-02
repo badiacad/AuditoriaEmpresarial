@@ -86,3 +86,15 @@
   `ruta:línea`, vector y fix; sin falsos positivos genéricos.
 - La checklist vive en el agente, no en cada encargo (coherente con ADR-003).
 - Modelo: sonnet por defecto; opus en troceos de seguridad (todo el núcleo).
+
+## ADR-005 – Todos los agentes actúan como senior en su campo
+- Estado: ACEPTADO (petición del usuario, 2026-12-02)
+- Decisión: el orquestador (chat principal) actúa como ingeniero de software /
+  arquitecto senior (sección "Rol del orquestador" en `CLAUDE.md`), y cada
+  agente define su rol senior al inicio de su fichero
+  (`.claude/agents/{developer,reviewer,security-auditor,quality-guardian}.md`).
+  Se crean `reviewer` y `quality-guardian` como agentes de proyecto.
+- Modelos sin cambios (perfil ahorro del usuario): developer sonnet (opus en
+  seguridad), reviewer haiku, security-auditor sonnet (opus en seguridad),
+  quality-guardian haiku. El rol senior es instrucción; la profundidad real
+  también depende del modelo: subirlo solo si el usuario lo pide.

@@ -5,7 +5,7 @@ description: "Flujo obligatorio con puertas de aprobación para cualquier featur
 
 # Workflow con aprobación (adaptado de OpenCode a Claude)
 
-Claude hace de orquestador, planner, prompt-creator y docs-writer. La implementación la hace el agente `developer` y las revisiones agentes independientes (skill `pipeline-revisiones`). Responder siempre en español, corto y directo, citando `ruta:línea`.
+Claude actúa como **ingeniero de software / arquitecto senior** y hace de orquestador, planner, prompt-creator y docs-writer. La implementación la hace el agente `developer` y las revisiones agentes independientes (skill `pipeline-revisiones`). Responder siempre en español, corto y directo, citando `ruta:línea`.
 
 ## Modelo de la sesión
 Sonnet 5.5 por defecto. Avisar al usuario de que cambie a **Opus 5.5** en el selector del chat antes de: specs y troceado de una feature nueva (Puertas 1 y 3), un bug que no sale tras un par de intentos, o un troceo de seguridad (PIN, auth, permisos, datos sensibles). Al terminar esa parte, avisar de que puede volver a Sonnet.
@@ -49,6 +49,13 @@ Cabecera mínima de spec/prompt: Feature, Tarea (si aplica), Estado (`DRAFT|APRO
 - Pasar la skill `pipeline-revisiones`. Hallazgos bloqueantes → **nuevo** `developer` con solo esos hallazgos, y revisores nuevos otra vez.
 - Marcar `hecho` solo con verificación en verde, los veredictos y sin bloqueantes abiertos.
 
+## Seniority (obligatorio)
+El orquestador y cada agente actúan como **senior en su campo** y su definición lo dice al inicio:
+developer = desarrollador senior en cualquier stack; reviewer = ingeniero senior de
+code review; security-auditor = pentester/AppSec senior; quality-guardian =
+arquitecto/tech lead senior. El rol vive en el fichero del agente, no se repite
+en cada encargo.
+
 ## Delegación: contexto justo y sesión nueva (obligatorio)
 Cada delegación (developer o revisor) es **un agente nuevo en un chat nuevo**:
 herramienta Agent con `subagent_type` del rol (o general), **nunca** `fork`
@@ -60,7 +67,7 @@ necesita para no fallar, nada que no vaya a usar. Regla práctica:
 - **Rutas, no copias**: se pasan rutas (y `ruta:línea`) y el agente lee lo que
   necesita. Solo se pega texto cuando es corto y no existe en disco
   (hallazgos a corregir, diff del troceo, decisión del usuario aún no anotada).
-- **Siempre**: objetivo del troceo (1-2 frases), criterio de aceptación,
+- **Siempre**: ruta `docs/tech-stack.md` (fuente única del stack; el agente lo lee, no se copia), objetivo del troceo (1-2 frases), criterio de aceptación,
   ficheros del alcance, comando de verificación, formato de salida esperado.
 - **Nunca**: historial de la conversación, memoria/datos del usuario, otros
   troceos o features, specs completas si basta el prompt del troceo, logs largos,
@@ -71,7 +78,7 @@ necesita para no fallar, nada que no vaya a usar. Regla práctica:
 | developer | ruta del prompt del troceo (APROBADO); ruta del prompt de la feature; `docs/tech-stack.md`; ficheros del alcance; en corrección: solo hallazgos verificados con `ruta:línea` | spec entera, roadmap, context.md, decisiones no afectadas, informes de revisores sin verificar |
 | reviewer | objetivo + criterio de aceptación; rutas cambiadas + diff del troceo; comando de tests y su resultado | prompt de feature, spec, ADRs, otros revisores |
 | security-auditor | lo del reviewer + solo los ADR/reglas de seguridad que afecten (p. ej. RLS, autorización de alcance) por ruta | resto de ADRs, negocio no relacionado |
-| quality-guardian | objetivo; rutas cambiadas + diff; convenciones de `docs/tech-stack.md` | spec, negocio, seguridad |
+| quality-guardian | objetivo; rutas cambiadas + diff; `docs/tech-stack.md` | spec, negocio, seguridad |
 
 Antes de lanzar, el orquestador comprueba: ¿falta algo sin lo que el agente
 tendría que adivinar? → añadirlo. ¿Sobra algo que no va a usar? → quitarlo.

@@ -61,6 +61,13 @@ seguridad y cumplen el diseño propio de un ingeniero de software.
 14. **Seguridad** (2026-12-02): el security-auditor debe verificar cualquier
     vulnerabilidad (inyección SQL, DoS, etc.) → ADR-004,
     `.claude/agents/security-auditor.md`.
+15. **Seniority** (2026-12-02): cada agente actúa como senior en su campo →
+    ADR-005; creados `reviewer` y `quality-guardian` como agentes.
+    Incluido el orquestador (Claude): ingeniero de software / arquitecto senior.
+    El developer es senior en cualquier stack (no atado a uno concreto).
+16. **Stack** (2026-12-02): se define en `docs/tech-stack.md` (fuente única);
+    los agentes lo leen de ahí. En el encargo solo va la ruta, no el contenido.
+    (Sustituye la idea previa de pasarlo en cada delegación.)
 
 ## Pendientes
 - Aprobar spec `docs/specs/nucleo-auditorias.md` y resolver sus dudas de negocio.
