@@ -68,6 +68,9 @@ seguridad y cumplen el diseño propio de un ingeniero de software.
 16. **Stack** (2026-12-02): se define en `docs/tech-stack.md` (fuente única);
     los agentes lo leen de ahí. En el encargo solo va la ruta, no el contenido.
     (Sustituye la idea previa de pasarlo en cada delegación.)
+17. **Skills globales** (2026-12-02): skills autocontenidas en `docs/skills/`
+    (ZIP para subir a claude.ai) para usar el equipo en todos los proyectos.
+    `CLAUDE.md` reducido a reglas específicas de este proyecto.
 
 ## Pendientes
 - Aprobar spec `docs/specs/nucleo-auditorias.md` y resolver sus dudas de negocio.
