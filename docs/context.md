@@ -1,0 +1,60 @@
+# Contexto – AuditoriaEmpresarial
+
+## Objetivo (palabras del usuario, 2026-12-02)
+App para auditar empresas: comprobar si sus aplicaciones pasan protocolos de
+seguridad y cumplen el diseño propio de un ingeniero de software.
+
+## Estado
+- Repo vacío (sin commits). Rama: `ccr-f7cc4407-zdueq5`.
+- Fase: Puerta 1 – spec DRAFT de `nucleo-auditorias`. Nada implementado.
+- Docs sin commit: el push automático fue bloqueado; commit solo si el usuario lo pide.
+
+## Decisiones / respuestas del usuario
+1. **Fuentes a auditar** (2026-12-02): las tres vías combinadas:
+   - App desplegada (URL): análisis dinámico.
+   - Código fuente (repo): análisis estático.
+   - Ejecutable/binario: ingeniería inversa.
+   Sobre todas se comprueba: requisitos de seguridad, buenas prácticas, clean code,
+   patrones de diseño y normativas de ciberseguridad.
+   - Riesgo anotado: escaneo dinámico e ingeniería inversa exigen autorización
+     expresa del cliente (alcance firmado) → requisito a recoger en la spec.
+2. **Normativas v1** (2026-12-02): OWASP (ASVS / Top 10 / MASVS), ENS, ISO 27001 / NIS2,
+   RGPD / LOPDGDD.
+   - Nota: ISO 27001, NIS2, ENS y RGPD tienen mucha parte organizativa no
+     automatizable → probablemente combinar comprobaciones automáticas + checklist
+     manual con evidencias → resuelto en la respuesta 3.
+3. **Controles no automatizables** (2026-12-02): Automático + IA. Escaneos para lo
+   técnico; para lo organizativo el cliente sube documentos (políticas,
+   procedimientos) y la IA propone el grado de cumplimiento, que **valida el
+   auditor humano** (la IA no decide sola).
+4. **Calidad / diseño de software v1** (2026-12-02): las cuatro dimensiones:
+   - Métricas de código (complejidad, duplicación, tamaño, smells, cobertura).
+   - Arquitectura y SOLID (acoplamiento, ciclos, capas, patrones).
+   - Dependencias y mantenimiento (obsoletas, CVE, licencias, salud del repo).
+   - Revisión con IA tipo ingeniero senior, con explicaciones y sugerencias.
+5. **Usuarios** (2026-12-02): v1 = consultora multi-cliente (datos aislados por
+   empresa; auditores validan; el cliente ve informes y sube documentos).
+   Uso interno = caso de un solo cliente (sin desarrollo extra).
+   Autoservicio (registro público, pagos, autovalidación) → fase 2, fuera de v1.
+6. **Backend** (2026-12-02): Python + FastAPI.
+7. **Frontend** (2026-12-02): Vue + TypeScript.
+8. **Proveedor IA** (2026-12-02): configurable por cliente. Interfaz común
+   (puerto/adaptador) con al menos: Claude API (nube) y modelo local
+   (on-premise). Cada cliente elige; registrar el consentimiento de envío a nube.
+9. **Entregables** (2026-12-02): los cuatro, seleccionables por auditoría según
+   lo que pida el cliente: dashboard web, informe PDF firmado por el auditor,
+   matriz de cumplimiento control a control, export técnico (SARIF/JSON/CSV).
+10. **Enfoque** (2026-12-02): el usuario pide diseñar "lo más profesional",
+    como arquitecto de software, no pensando en una v1 mínima.
+    Propuesta de arquitectura en `docs/decisions.md` ADR-001.
+11. **Rol** (2026-12-02): "De ahora en adelante, actúa como un ingeniero de
+    software". Interpretación aplicada: las decisiones **técnicas** las toma
+    Claude justificadas en ADRs (el usuario puede vetarlas); las de **negocio**
+    y las aprobaciones de puertas siguen siendo del usuario.
+    → ADR-001 pasa a ACEPTADO por delegación técnica.
+
+## Pendientes
+- Aprobar spec `docs/specs/nucleo-auditorias.md` y resolver sus dudas de negocio.
+
+## Siguiente paso
+Revisión del usuario de la spec DRAFT `nucleo-auditorias` (Puerta 1).
