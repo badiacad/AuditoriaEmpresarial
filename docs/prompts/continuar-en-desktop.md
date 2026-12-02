@@ -78,7 +78,7 @@ escaneos, IA, informes, frontend y despliegue K8s.
   `docs/context.md` y en la spec antes de pasar a la siguiente duda.
 - Con las 4 dudas resueltas, deja la spec lista y **espera mi aprobación**
   (Puerta 1). Luego sigue con las puertas 2 a 5 sin saltarte ninguna.
-- En la implementación, tras cada troceo, pasa `pipeline-revisiones` con mi
+- En la implementación delega cada troceo en el agente `developer` (`.claude/agents/developer.md`, ver `CLAUDE.md`) y después pasa `pipeline-revisiones` con mi
   equipo (reviewer, security-auditor y quality-guardian en agentes nuevos y en
   paralelo). Como el núcleo toca auth, permisos y datos sensibles,
   security-auditor va con Opus.

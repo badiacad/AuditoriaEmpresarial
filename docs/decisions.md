@@ -57,3 +57,32 @@
 - Docker Compose en VM: aislamiento y escalado insuficientes como objetivo.
 - Cloud gestionado propietario (ECS/Cloud Run): lock-in, impide on-prem/air-gapped.
 - Solo on-premise: no escala para una consultora multi-cliente.
+
+## ADR-002 – Implementación delegada en agente `developer`
+- Estado: ACEPTADO (petición del usuario, 2026-12-02)
+- Decisión: en la Puerta 5 el chat principal orquesta y un agente `developer`
+  (`.claude/agents/developer.md`, sonnet; opus en troceos de seguridad)
+  implementa cada troceo en un chat nuevo con contexto mínimo. El orquestador
+  re-ejecuta la verificación y lanza `pipeline-revisiones`.
+- Regla en `CLAUDE.md` (prevalece en este repo). Copia de la skill actualizada
+  para la cuenta: `docs/skills/workflow-aprobacion/SKILL.md`.
+- Consecuencias: (+) separación implementador/revisor, contexto limpio por troceo.
+  (−) más llamadas; el orquestador debe verificar, no confiar en el informe.
+
+## ADR-003 – Contexto justo y sesión nueva por delegación
+- Estado: ACEPTADO (petición del usuario, 2026-12-02)
+- Decisión: toda delegación = agente nuevo en chat nuevo (nunca `fork` ni
+  SendMessage a un agente previo) con un paquete de contexto mínimo suficiente
+  definido por rol (tabla en `CLAUDE.md`). Rutas en lugar de copias.
+- Consecuencias: (+) menos tokens, sin contaminación entre troceos, revisiones
+  independientes. (−) el orquestador debe preparar bien cada paquete; si falta
+  algo el agente devuelve `BLOQUEADO` en vez de suponer.
+
+## ADR-004 – Agente security-auditor con checklist exhaustiva
+- Estado: ACEPTADO (petición del usuario, 2026-12-02)
+- Decisión: `.claude/agents/security-auditor.md` verifica cualquier vulnerabilidad
+  con una checklist de 15 bloques (inyección SQL y demás, DoS, SSRF, authz y
+  fuga entre tenants, sandbox, lógica de negocio…). Solo lectura; hallazgos con
+  `ruta:línea`, vector y fix; sin falsos positivos genéricos.
+- La checklist vive en el agente, no en cada encargo (coherente con ADR-003).
+- Modelo: sonnet por defecto; opus en troceos de seguridad (todo el núcleo).

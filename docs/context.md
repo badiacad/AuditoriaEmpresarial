@@ -7,7 +7,7 @@ seguridad y cumplen el diseño propio de un ingeniero de software.
 ## Estado
 - Repo vacío (sin commits). Rama: `ccr-f7cc4407-zdueq5`.
 - Fase: Puerta 1 – spec DRAFT de `nucleo-auditorias`. Nada implementado.
-- Docs sin commit: el push automático fue bloqueado; commit solo si el usuario lo pide.
+- Equipo y reglas de delegación (ADR-002 a 004) subidos a la rama.
 
 ## Decisiones / respuestas del usuario
 1. **Fuentes a auditar** (2026-12-02): las tres vías combinadas:
@@ -52,6 +52,15 @@ seguridad y cumplen el diseño propio de un ingeniero de software.
     Claude justificadas en ADRs (el usuario puede vetarlas); las de **negocio**
     y las aprobaciones de puertas siguen siendo del usuario.
     → ADR-001 pasa a ACEPTADO por delegación técnica.
+12. **Equipo** (2026-12-02): añadir agente `developer` que implemente los troceos
+    (ADR-002). Equipo: developer + reviewer + security-auditor + quality-guardian;
+    el chat principal orquesta. Ver `CLAUDE.md` y `.claude/agents/developer.md`.
+13. **Delegación** (2026-12-02): cada delegación en sesión/chat nuevo y con el
+    contexto justo y necesario, ni de más ni de menos (ADR-003, tabla por rol
+    en `CLAUDE.md`).
+14. **Seguridad** (2026-12-02): el security-auditor debe verificar cualquier
+    vulnerabilidad (inyección SQL, DoS, etc.) → ADR-004,
+    `.claude/agents/security-auditor.md`.
 
 ## Pendientes
 - Aprobar spec `docs/specs/nucleo-auditorias.md` y resolver sus dudas de negocio.
