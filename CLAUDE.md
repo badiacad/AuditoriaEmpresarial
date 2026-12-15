@@ -21,4 +21,15 @@ Responde en español.
   cualquier escaneo, registro de actividad inmutable y sandbox de código no
   confiable (ADR-001).
 - La IA nunca decide sola un cumplimiento: siempre valida un auditor humano.
-- Nunca commit, push ni PR sin petición explícita del usuario.
+- Nunca commit, push ni PR sin petición explícita del usuario; cuando se haga,
+  siempre siguiendo la regla de ramas de abajo.
+
+## Ramas y Pull Requests (regla para todos los agentes)
+- `main` es la rama principal y estable. **Nadie hace commit ni push directo a `main`**,
+  ni agentes ni subagentes.
+- Cada trabajo va en su propia rama creada desde `main` actualizado:
+  `feature/…`, `fix/…`, `docs/…`, `chore/…` (o la `claude/…` que asigne el entorno).
+- Al terminar: push de la rama y **Pull Request hacia `main`** explicando qué cambia y
+  cómo probarlo.
+- El usuario prueba la rama antes de integrarla: **solo el usuario aprueba y hace merge**.
+  Los agentes nunca aprueban, hacen merge, ni hacen force-push o reescriben la historia de `main`.
